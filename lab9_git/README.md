@@ -63,3 +63,23 @@
 7. Команда `git status` отметила `sort.c` как `modified`. Откатил несохранённую правку к состоянию последнего коммита командой `git restore sort.c` — проверка через `cat sort.c` подтвердила, что строка `printf` удалена. Отправил коммиты ветки `mybranch` на GitHub (`git push`).
 
 ![Откат изменений через git restore и отправка на GitHub](img/step9.png)
+
+---
+
+## 5. Ветки и быстрое слияние (`ff-merge`)
+
+1. В ветке `main` создал файл `greeting.txt` (`8f7f566`), затем записал в него слово `hello` и закоммитил (`20204fc`).
+2. Создал ветку `feature/uppercase` и переключился на неё (`git switch feature/uppercase`). В `git status` отобразилась активная ветка `feature/uppercase`.
+3. Изменил содержимое `greeting.txt` на `HELLO`, закоммитил (`603fb75`) и проверил список веток (`git branch`) и общий граф (`git lol`) — ветка `feature/uppercase` опережает `main` на один коммит.
+
+![Создание ветки feature/uppercase и коммит изменений](img/step10.png)
+
+4. Вернулся на ветку `main` (`git switch main`): `cat greeting.txt` вывел `hello`, а `git diff main feature/uppercase` показал замену `-hello` на `+HELLO`.
+5. Выполнил `git merge feature/uppercase`: так как в `main` не было новых коммитов, Git применил быструю перемотку (`Fast-forward`), после чего `cat greeting.txt` вывел `HELLO`. Удалил ветку `feature/uppercase` командой `git branch -d`.
+6. Выполнил слияние ветки `mybranch` в `main` (`git merge mybranch`) — Git автоматически объединил параллельные изменения из обеих веток.
+
+![Fast-forward merge и слияние ветки mybranch](img/step11.png)
+
+7. Проверил итоговый граф веток командой `git lol` (сформирован коммит слияния `9c63f63`) и отправил обновлённую ветку `main` на GitHub (`git push`).
+
+![Итоговый граф коммитов и отправка на GitHub](img/step12.png)
